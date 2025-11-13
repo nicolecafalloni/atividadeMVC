@@ -1,0 +1,335 @@
+/* =============================== */
+/* 💎 ESTILO GERAL DO SISTEMA MVC - REFINADO */
+/* =============================== */
+
+* {
+    /* Troca a fonte para uma mais moderna e neutra */
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Definição de variáveis CSS para facilitar manutenção */
+    --primary-color: #007bff; /* Azul vibrante e moderno */
+    --secondary-color: #6c757d; /* Cinza para texto secundário */
+    --background-light: #f8f9fa; /* Fundo mais claro */
+    --background-main: #ffffff;
+    --text-dark: #212529;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra mais suave e espalhada */
+    --border-radius-lg: 8px;
+    --transition-fast: 0.2s ease-in-out;
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Suaviza a renderização de fontes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================== */
+/* 💙 CABEÇALHO - ESTILO ELEVADO */
+/* =============================== */
+
+header {
+    background-color: var(--primary-color);
+    color: var(--background-main);
+    padding: 25px 20px;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    justify-content: space-between; /* Alinha logo à esquerda e nav à direita */
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600; /* Levemente mais fino */
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+header nav a {
+    color: var(--background-main);
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 12px;
+    padding: 10px 15px;
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Hover suave */
+    transform: translateY(-2px); /* Efeito sutil de elevação */
+}
+
+/* Adiciona um indicador sutil ao link ativo (se houver) */
+header nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 15%;
+    width: 70%;
+    height: 3px;
+    background-color: var(--background-main);
+    border-radius: 2px;
+}
+
+/* =============================== */
+/* ✨ CONTEÚDO PRINCIPAL - ESTILO CARD */
+/* =============================== */
+
+main {
+    flex: 1;
+    width: 95%;
+    max-width: 1000px; /* Aumenta a largura máxima */
+    margin: 40px auto;
+    background: var(--background-main);
+    padding: 30px;
+    border-radius: 12px; /* Cantos mais arredondados */
+    box-shadow: var(--shadow-light); /* Sombra mais elegante */
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: var(--text-dark);
+    font-size: 1.6rem;
+    font-weight: 600;
+    /* Substitui a barra lateral por um sublinhado sutil */
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+    letter-spacing: 0.2px;
+}
+
+/* =============================== */
+/* 📋 TABELA DE DADOS - ESTILO LIMPO */
+/* =============================== */
+
+table {
+    width: 100%;
+    border-collapse: separate; /* Permite o uso de border-spacing */
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: var(--border-radius-lg); /* Arredonda as bordas da tabela */
+    overflow: hidden; /* Garante que as bordas arredondadas sejam aplicadas */
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0; /* Linha de separação mais clara */
+}
+
+table th {
+    background-color: var(--primary-color);
+    color: var(--background-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Remove a borda da última linha para um visual mais limpo */
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8f9fa; /* Zebrado sutil para melhor leitura */
+}
+
+table tr:hover {
+    background-color: #e9ecef; /* Hover mais intenso e notável */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Sombra sutil ao passar o mouse */
+    transition: var(--transition-fast);
+}
+
+/* =============================== */
+/* 🖋️ FORMULÁRIOS - ESTILO MODERNO */
+/* =============================== */
+
+form {
+    display: grid; /* Usa Grid para layout mais flexível */
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px; /* Espaço entre label e input */
+    display: block;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea { /* Adiciona textarea para formulários mais complexos */
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius-lg);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    background-color: var(--background-main);
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Sombra de foco no estilo "ring" */
+}
+
+input[type="submit"],
+button {
+    background-color: var(--primary-color);
+    color: var(--background-main);
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition-fast);
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2); /* Sombra no botão */
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: #0056b3; /* Tonalidade mais escura no hover */
+    box-shadow: 0 6px 10px rgba(0, 123, 255, 0.3);
+    transform: translateY(-1px); /* Efeito sutil de pressionar */
+}
+
+/* Estilo para um botão secundário, se necessário */
+.btn-secondary {
+    background-color: var(--secondary-color);
+    box-shadow: 0 4px 6px rgba(108, 117, 125, 0.2);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    box-shadow: 0 6px 10px rgba(108, 117, 125, 0.3);
+}
+
+/* =============================== */
+/* ⚙️ LINKS DE AÇÕES - ESTILO BADGE */
+/* =============================== */
+
+a {
+    text-decoration: none;
+    color: var(--primary-color); /* Links padrão na cor primária */
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* Links de ação (editar/excluir) na tabela */
+a[href*="editar"],
+a[href*="excluir"],
+.action-link {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-right: 8px;
+    text-align: center;
+    transition: var(--transition-fast);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+a[href*="editar"] {
+    background-color: #28a745; /* Verde para Editar (Sucesso) */
+}
+
+a[href*="excluir"] {
+    background-color: #dc3545; /* Vermelho para Excluir (Perigo) */
+}
+
+a[href*="editar"]:hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+}
+
+a[href*="excluir"]:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* =============================== */
+/* 📱 RESPONSIVIDADE - REFINADA */
+/* =============================== */
+
+@media (max-width: 992px) {
+    main {
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    header nav {
+        margin-top: 15px;
+    }
+
+    header nav a {
+        margin: 5px 8px;
+        padding: 8px 10px;
+    }
+    
+    main {
+        width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    table th, table td {
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+}
+
+/* =============================== */
+/* 📄 RODAPÉ - ESTILO SIMPLES */
+/* =============================== */
+
+footer {
+    background-color: var(--text-dark); /* Rodapé em cor escura */
+    color: var(--background-light);
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+    margin-top: 40px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+}
+
+footer p {
+    margin: 0;
+}
